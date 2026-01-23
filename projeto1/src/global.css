@@ -1,0 +1,13 @@
+.tarefa-item {
+  font-size: 18px;
+  list-style: none;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+/* Essa classe só será aplicada se estiver concluído */
+.concluida {
+  text-decoration: line-through;
+  color: gray;
+  background-color: #f9f9f9;
+}
