@@ -1,23 +1,34 @@
 import { useState } from "react"
 
-
 interface InputAddProps{
-    onAdd(valor:string):void;
+    onAdd(valor:string): void,
+    onLimpar(): void
 }
-export const InputAdd = (props:InputAddProps) =>{
+
+export const InputAdd = ({onAdd, onLimpar}: InputAddProps)=>{
+
     const [valor, setValor] = useState('')
+
     return(
         <div>
-            <input onChange={(e) => setValor(e.target.value)} 
-      value={valor} type="text" />
-      
-      <button
-        onClick={() => {props.onAdd(valor);
-          setValor('')  
-        }}
-      >Adicionar</button>
+            <input type="text" value={valor}
+                onChange={(e) => setValor(e.target.value)}
+            />
+                
+        
+            <button
+                onClick={() => {
+                    if(valor.trim() === ""){
+                        return
+                    }
+                    onAdd(valor)
+                    setValor('')
+                }
+                }
+            >Adicionar</button>
 
-
+            <button
+                onClick={onLimpar}>Limpar</button>
         </div>
     )
 }
